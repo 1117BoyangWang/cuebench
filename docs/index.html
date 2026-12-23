@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>VisualCueBench · 九家族任务视频</title>
+<meta name="description" content="查看九类机器人操作任务的视觉提示、主视角和腕部录像。按版本、数据划分与任务类别对照训练示范和专家验证。">
+<link rel="icon" href="cue.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mast">
+      <a class="brand" href="./"><img src="cue.svg" width="32" height="32" alt="">VisualCueBench</a>
+      <span>2026.12.19 快照</span>
+      <a class="repo" href="https://github.com/1117BoyangWang/cuebench" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="title-row">
+      <div><h1>九家族 · 任务视频与数据分布</h1>
+      <p id="totals">正在读取快照…</p></div>
+      <div class="actions">
+        <label class="version">版本<select id="version" aria-label="审核版本"></select></label>
+        <button id="overview" aria-expanded="false" aria-controls="overview-body">数据概览</button>
+      </div>
+    </div>
+    <section id="overview-body" hidden>
+      <h2>当前版本的数据覆盖</h2>
+      <p>每列依次列出世界数、任务条件数、主视角视频数和腕部视频数。统计不随下方筛选变化。</p>
+      <div class="scroll" id="summary"></div>
+    </section>
+  </div>
+</header>
+<main class="wrap">
+  <nav id="families" aria-label="任务家族"></nav>
+  <div class="bar"><div class="tabs">
+    <button id="videos" aria-pressed="true">训练与评测视频</button>
+    <button id="distribution" aria-pressed="false">类别分布</button>
+  </div><span class="muted" id="scope"></span></div>
+  <section id="gallery" aria-label="任务视频">
+    <div class="filters">
+      <label>划分<select id="split"><option value="">训练与评测</option><option value="train">训练</option><option value="eval">评测</option></select></label>
+      <label>子类型<select id="variant"></select></label>
+      <label>媒体<select id="media"><option value="video">有视频</option><option value="both">双视角</option><option value="">全部记录</option><option value="missing">缺视频</option></select></label>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="查找世界、资产、类别或指令" placeholder="世界 ID、资产、类别或指令"></label>
+      <button id="more" aria-expanded="false" aria-controls="advanced">更多筛选</button><button class="plain" id="reset">重置</button>
+    </div>
+    <div class="filters" id="advanced" hidden>
+      <label>批次<select id="batch"></select></label>
+      <label>执行结果<select id="result"><option value="">全部</option><option value="success">成功</option><option value="failed">失败</option><option value="complete">完成待审查</option><option value="pending">尚未执行</option></select></label>
+      <label>状态<select id="status"></select></label>
+      <label>初态稳定性<select id="stability"><option value="">不限</option><option value="any">需复核</option><option value="sustained_motion_review">持续运动</option><option value="brief_speed_spike_review">短时速度峰值</option></select></label>
+      <label>原倾角记录<select id="tilt"><option value="">不限</option><option value="low">小于 5°</option><option value="mid">5° 至 10°</option><option value="high">大于 10°</option><option value="unknown">未测量</option></select></label>
+      <label>训练全程倾角<select id="full"><option value="">不限</option><option value="low">小于 7°</option><option value="high">达到 7°</option><option value="unknown">未测量</option></select></label>
+    </div>
+    <div id="active-category" hidden></div>
+    <div class="bar controls">
+      <div class="pager"><button class="prev">上一组</button><label><input id="page" type="number" min="1" aria-label="跳转组号" value="1"> <span id="page-count"></span></label><button class="next">下一组</button><span class="muted" id="count" role="status"></span></div>
+      <div class="actions">
+        <label>速度<select id="speed"><option value="1">原速</option><option value="2" selected>2 倍</option><option value="4">4 倍</option><option value="8">8 倍</option><option value="12">12 倍</option></select></label>
+        <button id="play">全部播放</button><button id="pause">全部暂停</button>
+      </div>
+    </div>
+    <div id="cards" aria-live="polite"></div>
+    <div class="pager bottom"><button class="prev">上一组</button><span id="bottom-page"></span><button class="next">下一组</button></div>
+  </section>
+  <section id="stats" hidden>
+    <div class="bar"><h2>当前家族的类别分布</h2><button id="csv">下载 CSV</button></div>
+    <p>按当前版本统计，包含缺视频的记录。一个世界可以属于多个类别。选择类别名称可查看对应样本。</p>
+    <div id="stat-table" class="scroll"></div>
+  </section>
+  <div id="notice" role="alert" hidden></div>
+</main>
+<footer class="wrap">本页收录训练示范与评测场景中的专家验证，执行状态不代表模型成绩。F09 暂缓，沿用 F10 编号。缺少的录像不会用其他版本替代。</footer>
+<noscript>请启用 JavaScript 以加载视频与数据。</noscript>
+</body></html>

@@ -1,0 +1,12 @@
+# Keep local releases and private service checkouts out of Pages
+.local/
+sites/
+cuebench_share/
+*.zip
+*.mp4
+*.mov
+*.command
+.DS_Store
+__pycache__/
+.env*
+tools/
