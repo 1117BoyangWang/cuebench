@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore VisualCueBench robot demonstrations, evaluation videos and task distributions.">
+  <title>Explorer · VisualCueBench</title>
+  <link rel="icon" href="cue.svg">
+  <link rel="stylesheet" href="home.css?v=rv3">
+  <link rel="stylesheet" href="style.css?v=rv3">
+  <script defer src="common.js?v=rv3"></script>
+  <script defer src="app.js?v=rv3"></script>
+</head>
+<body class="explorer">
+<header id="site-nav"></header>
+<main class="workspace" aria-busy="true" id="main-content">
+  <div id="loading" role="status" data-zh="正在加载审核清单…">Loading review…</div>
+  <aside class="sidebar">
+    <label class="side-field">
+      <span class="eyebrow" data-zh="审核版本">Review version</span>
+      <select id="review-version"></select>
+    </label>
+    <div class="side-field">
+      <h2 class="eyebrow" id="family-label" data-zh="任务家族">Task families</h2>
+      <nav id="families" aria-labelledby="family-label"></nav>
+      <select id="mobile-family" aria-labelledby="family-label"></select>
+    </div>
+    <div class="side-info">
+      <button id="toggle-summary" aria-haspopup="dialog" data-icon="chart"><span data-zh="数据覆盖">Data coverage</span></button>
+      <div id="count"></div>
+      <span class="snapshot-date" data-zh="2026 年 12 月 19 日快照">Dec 19, 2026 snapshot</span>
+    </div>
+  </aside>
+  <article class="content">
+    <div class="title-row">
+      <div>
+        <div class="eyebrow" id="tab-review"></div>
+        <h1 id="family-name"></h1>
+      </div>
+      <button class="line-btn" id="copy" data-icon="link"><span data-zh="复制链接">Copy link</span></button>
+    </div>
+    <div class="tabs">
+      <button id="tab-videos" data-icon="video"><span data-zh="任务视频">Videos</span></button>
+      <button id="tab-distribution" data-icon="chart"><span data-zh="类别分布">Distribution</span></button>
+    </div>
+    <section class="filters">
+      <div class="primary">
+        <label class="search" data-icon="search">
+          <input type="search" id="search" placeholder="Search worlds, assets or instructions" autocomplete="off">
+        </label>
+        <select id="split"></select>
+        <select id="variant"></select>
+        <button class="line-btn" id="more" data-icon="filters" aria-expanded="false" aria-controls="advanced">
+          <span data-zh="更多筛选">Filters</span><span id="filter-count" hidden></span>
+        </button>
+        <button class="plain-btn" id="reset" data-zh="重置">Reset</button>
+      </div>
+      <div id="advanced" hidden>
+        <label><span data-zh="执行结果">Execution</span><select id="result-filter"></select></label>
+        <label><span data-zh="媒体">Media</span><select id="media"></select></label>
+        <label><span data-zh="状态">Status</span><select id="status"></select></label>
+        <label><span data-zh="采集批次">Collection batch</span><select id="batch-filter"></select></label>
+        <label><span data-zh="初态稳定性">Initial stability</span><select id="stability-filter"></select></label>
+        <label><span data-zh="训练全程倾角">Training trajectory tilt</span><select id="full-tilt-filter"></select></label>
+        <label><span data-zh="旧角度记录">Legacy tilt</span><select id="tilt-filter"></select></label>
+      </div>
+    </section>
+    <div id="scope"></div>
+    <section id="videos-view">
+      <div class="paging">
+        <div>
+          <button id="prev" data-icon="back"></button><span id="page-info" role="status"></span><button id="next" data-icon="forward"></button>
+        </div>
+        <div id="player-controls">
+          <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="6">6×</option><option value="8">8×</option><option value="12">12×</option></select>
+          <button id="play" data-icon="play"><span data-zh="全部播放">Play all</span></button>
+          <button id="pause" data-icon="pause"><span data-zh="暂停">Pause</span></button>
+          <button id="refresh" data-icon="refresh"></button>
+        </div>
+      </div>
+      <div id="cards" class="grid"></div>
+      <div class="paging bottom">
+        <button id="prev-bottom" data-icon="back"><span data-zh="上一组">Previous</span></button>
+        <span id="page-bottom"></span>
+        <button id="next-bottom" data-icon="forward"><span data-zh="下一组">Next</span></button>
+      </div>
+    </section>
+    <section id="distribution-view" hidden>
+      <div id="distribution-meta"></div>
+      <div class="section-title">
+        <h2 data-zh="类别与样本">Categories and samples</h2>
+        <button id="export" class="line-btn" data-icon="download"><span data-zh="导出 CSV">Export CSV</span></button>
+      </div>
+      <p class="muted" data-zh="统计本版当前家族的所有条件，不受视频页筛选影响。同一世界可属于多个类别。点击类别查看全部条件，点击示例播放对应录像。">Counts include the entire family in this review, regardless of video filters. Worlds can occur in multiple categories. Select a category to see its records or a preview to watch that example.</p>
+      <div id="distribution" class="scroll-table"></div>
+    </section>
+    <footer data-zh="训练演示与评测专家验证均来自只读快照。缺片保留原记录，不用其他版本录像替代。">Training demonstrations and expert evaluation runs come from the selected review. Unavailable videos remain empty.</footer>
+  </article>
+  <dialog id="coverage" aria-labelledby="coverage-title">
+    <div class="section-title">
+      <h2 id="coverage-title" data-zh="数据覆盖">Data coverage</h2>
+      <button id="dismiss" data-icon="close" autofocus></button>
+    </div>
+    <p id="snapshot"></p>
+    <p class="muted" id="summary-note"></p>
+    <div id="summary-content" class="scroll-table"></div>
+  </dialog>
+</main>
+</body>
+</html>

@@ -1,21 +1,23 @@
-# VisualCueBench · 九家族数据与分布审查
+# VisualCueBench
 
-[打开综合审查页](https://1117boyangwang.github.io/cuebench/?review=accepted-complete-20261113-v2#F01/videos)　·　[直接看第一组视频](https://1117boyangwang.github.io/cuebench/?review=accepted-complete-20261113-v2&view=videos#F01/videos)　·　[查看类别分布](https://1117boyangwang.github.io/cuebench/?review=accepted-complete-20261113-v2#F01/distribution)
+[Project page](https://1117boyangwang.github.io/cuebench/) · [Paired videos](https://1117boyangwang.github.io/cuebench/#overview) · [Task gallery](https://1117boyangwang.github.io/cuebench/#dataset) · [Explorer](https://1117boyangwang.github.io/cuebench/explore.html)
 
-页面来自 2026 年 12 月 19 日保存的综合预览快照。默认选中 11 月 13 日最新补齐审核版。与原预览相同，初始筛选为「训练＋评测」「执行成功」「仅有视频」，覆盖 594 个世界、1,679 条条件。每组最多同时播放四条。
+VisualCueBench explores how visual cues guide robotic manipulation. The homepage pairs recordings from the same scene with identical instructions and different visual targets. It also includes a task gallery, a guide to the nine task families and a sortable coverage table. The site offers English and Chinese interfaces.
 
-## 默认审核版
+## Release notes
 
-| 数据划分 | 条件数 | 有主视角的条件 | 有腕部视角的条件 |
-| --- | ---: | ---: | ---: |
-| 训练 | 2,716 | 1,321 | 1,321 |
-| 评测 | 2,730 | 365 | 35 |
-| 合计 | 5,446 | 1,686 | 1,356 |
+The public site uses the December 19, 2026 snapshot. The homepage and its 84 preview frames use only the Nov 13 Completed v2 review, identified by `accepted-complete-20261113-v2`. Each preview frame comes directly from the main camera of the corresponding recording.
 
-- 本版收录的录像来自 11 月 9 日冻结批次和 11 月 12 日采集批次。卡片上的批次说明制作来源，审核版决定哪些条件入选。
-- F05、F07 在本版没有恢复的视频。F08 的 7 条录像仍待质量审查，可在该家族查看。F10 有 10 对不同目标共用同一主视角录像，卡片已注明。1,686 条有片条件对应 1,676 份不同的主视角内容。
-- 选择「审核版本」会重新载入一份独立清单。类别分布、CSV 和示例都只取该份清单。缺片保留空位，不用其他版本补片。
-- 视频和类别示例直接读取对应主视角录像。可从「版本、资产与说明」查看原始记录 ID、源世界和机位，或复制单条链接。
-- 评测录像展示专家验证。执行状态不能解读为模型成绩。这里不包含独立模型评测服务、模型回放或可写审查接口。
+| Split | Scenes | Conditions | With main camera | With wrist camera |
+| --- | ---: | ---: | ---: | ---: |
+| Training | 900 | 2,716 | 1,321 | 1,321 |
+| Evaluation | 900 | 2,730 | 365 | 35 |
+| Total | 1,800 | 5,446 | 1,686 | 1,356 |
 
-GitHub Pages 从 `docs/` 提供静态页面和分版清单。视频由只读对象存储服务按原始 MP4 的 SHA-256 提供。
+The Explorer defaults to successful conditions with video, covering 594 scenes and 1,679 conditions. F05 and F07 have no recordings in this review. Seven recordings from F08 await quality review. Ten pairs of goals in F10 share the same main-camera footage, leaving 1,676 distinct main-camera videos. Evaluation clips show expert demonstrations.
+
+The Explorer loads one review manifest at a time. A condition without a video stays empty, even if another review has footage for the same scene and goal. Use **Copy record link** to share the exact review and record. Select **Distribution** for category counts, examples and CSV export.
+
+## Site
+
+GitHub Pages serves the static site from `docs/`. MP4 files are requested from read-only storage by SHA-256. The site contains no model-evaluation service or writable review API. The layout draws on [RoboValue](https://robovalue-benchmark.github.io/). Google Sans Flex is distributed under the [SIL Open Font License](docs/fonts/OFL.txt).

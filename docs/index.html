@@ -1,75 +1,124 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VisualCueBench · 九家族 Overall</title>
-<meta name="description" content="VisualCueBench 九家族数据与分布审查。按审核清单查看训练演示、评测专家验证与类别分布。">
-<link rel="icon" href="cue.svg">
-<link rel="stylesheet" href="style.css?v=overall2">
-<script defer src="app.js?v=overall2"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisualCueBench — Visual Cue Following in Robotic Manipulation</title>
+  <meta name="description" content="Explore visual cues in robotic manipulation across nine task families. Compare paired demonstrations, browse task videos and inspect dataset coverage.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="VisualCueBench — Visual Cue Following in Robotic Manipulation">
+  <meta property="og:description" content="One scene, different visual cues. Explore nine task families and 5,446 conditions with paired robotic demonstrations.">
+  <meta property="og:image" content="https://1117boyangwang.github.io/cuebench/thumbs/4225c8731be53895e2317b2c68325315ecbfd19498b6382074d3e984668f14f1.webp">
+  <link rel="canonical" href="https://1117boyangwang.github.io/cuebench/">
+  <script>
+    (() => {
+      const p=new URLSearchParams(location.search);
+      if (/^#F\d\d(?:\/|$)/.test(location.hash) || p.has('sample') || p.has('review') || p.get('view')==='videos') {
+        location.replace('./explore.html'+location.search+location.hash);
+        return;
+      }
+      try {
+        document.documentElement.dataset.theme=localStorage.getItem('visualcuebench.theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+      } catch {}
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="cue.svg?v=rv3">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/sans.woff2" crossorigin>
+  <link rel="preload" as="fetch" href="data/featured.json?v=rv3" crossorigin>
+  <link rel="stylesheet" href="home.css?v=rv3">
+  <script defer src="common.js?v=rv3"></script>
+  <script defer src="home.js?v=rv3"></script>
 </head>
-<body aria-busy="true">
-<header>
-  <div class="eyebrow">VISUALCUEBENCH NEXT / CURRENT SNAPSHOT</div>
-  <h1>九家族 · 数据与分布审查</h1>
-  <p>只展示当前清单已选且已有采样记录的样本，未执行名额不展示。训练演示与评测专家验证分开。开发结果不等于正式验收。</p>
-  <div id="snapshot" class="muted" role="status">正在加载当前清单…</div>
-  <p>2026 年 12 月 19 日恢复快照 · 仅展示所选审核版已找回的原始视频。审查标记只读。</p>
-  <details id="unavailable"><summary>快照中尚未恢复的入口</summary>
-    <p>禁区新布局 · 首帧与起终点候选审查</p>
-    <p>评测判据审计 · 九家族指标、路径与擦除面积</p>
-    <p>板擦取放与完成按钮 · 三个完整样例</p>
-    <p>旋钮、滑杆与集合 · 完成按钮小批量审查</p>
-    <p>③ 新候选分布 · 静态审查　④ F10 专家适配 · 本轮视频　⑤ F10 补齐六世界 · 独立审查</p>
-    <p>⑥ X02 / X03 完整关节程序　⑦ X02 / X03 成熟关节专家纠正</p>
-    <p>⑧ F04推物 / F05规则集合 · 上一轮专家　⑨ F04抓取禁区 / F05不规则集合 · 新静态审查</p>
-    <p>⑩ 早期原型 · 平台不一致（历史）　⑪ F04 / F05 · 正式平台与平滑关节专家</p>
-  </details>
-</header>
-<section id="summary" class="panel">
-  <div class="section-title"><h2>当前数据覆盖</h2><button id="toggle-summary" aria-expanded="true" aria-controls="summary-content">收起概览</button></div>
-  <div id="summary-content"></div>
-</section>
-<nav id="families" aria-label="任务家族"></nav>
-<section class="toolbar">
-  <div class="tabs">
-    <button id="tab-videos" class="active">① 训练 / 评测视频</button>
-    <button id="tab-distribution">② 类别分布审查</button>
-    <span id="tab-review" class="muted"></span>
-  </div>
-  <div class="filters">
-    <label>训练全程倾角 <select id="full-tilt-filter"><option value="">不限定</option><option value="below7">全程＜7°</option><option value="above7">出现≥7°（待审）</option><option value="unknown">未检查／缺记录</option></select></label>
-    <label>审核版本 <select id="review-version"></select></label>
-    <label>初态稳定性 <select id="stability-filter"><option value="">全部记录</option><option value="suspect">本轮可疑世界</option><option value="sustained_motion_review">持续运动优先复核</option><option value="brief_speed_spike_review">短暂速度峰值复核</option></select></label>
-    <label>采集批次 <select id="batch-filter"></select></label>
-    <label>执行结果 <select id="result-filter"><option value="">全部结果</option><option value="success" selected>执行成功（默认）</option><option value="failed">执行失败／运行错误</option><option value="complete">执行完成，质量待判</option><option value="pending">待执行／仅静态／待修</option></select></label>
-    <label>旧角度记录 <select id="tilt-filter"><option value="">全部角度</option><option value="below">&lt;5°</option><option value="middle">5°–10°</option><option value="above">&gt;10°</option><option value="unknown">未测量</option></select></label>
-    <label>数据划分 <select id="split"><option value="">训练＋评测</option><option value="train">训练</option><option value="eval">评测</option></select></label>
-    <label>子类型 <select id="variant"></select></label>
-    <label>状态 <select id="status"></select></label>
-    <label>媒体 <select id="media"><option value="">包含缺视频条目</option><option value="video" selected>仅有视频</option><option value="both">主视角＋腕部</option><option value="missing">仅缺视频</option></select></label>
-    <label class="search">查找 <input type="search" id="search" placeholder="世界 ID / 资产 / 类别 / 指令"></label>
-    <button id="reset">重置筛选</button>
-  </div>
-  <div id="scope"></div>
-</section>
-<main>
-  <section id="videos-view">
-    <div class="paging">
-      <div><button id="prev">← 上一组</button><button id="next">下一组 →</button><span id="page-info" role="status"></span></div>
-      <div><label>速度 <select id="speed"><option value="1">1倍（正常速度）</option><option value="2">2倍</option><option value="4">4倍</option><option value="6">6倍</option><option value="8">8倍</option><option value="12">12倍</option></select></label>
-        <button id="play">全部播放</button><button id="pause">全部暂停</button><button id="refresh">刷新状态</button></div>
-    </div>
-    <div id="cache-status" class="muted"><span id="player-info"></span><button class="copy" id="copy">复制本组链接</button></div>
-    <div id="cards" class="grid"></div>
-    <div class="paging bottom"><button id="prev-bottom">← 上一组</button><span id="page-bottom"></span><button id="next-bottom">下一组 →</button></div>
-  </section>
-  <section id="distribution-view" hidden>
-    <div class="section-title"><h2>当前样本的类别分布</h2><button id="export">下载类别数量 CSV</button></div>
-    <p class="muted">统计本版、本家族已选的全部训练与评测数据，不继承视频页筛选。合并位置与场景差异。黑板擦仅按形状类别统计。一个世界可跨多个类别，世界数不能直接按行相加。点击类别查看全部条件，点击示例查看该条视频。</p>
-    <div id="distribution-meta"></div><div id="distribution"></div>
-  </section>
-</main>
-<footer>F09「部位与方式」已暂缓，沿用 F10 编号。页面不触发生成、采集或评测。缺少视频的样本在当前清单中保留，不以其他版本视频顶替。</footer>
+<body class="landing">
+  <a href="#overview" class="skip" data-zh="跳到任务对照">Skip to overview</a>
+  <header id="site-nav"></header>
+  <main>
+    <section id="home" aria-labelledby="paper-title">
+      <div class="backdrop" aria-hidden="true"><div id="wall"></div></div>
+      <article class="paper">
+        <h1 id="paper-title" data-zh="VisualCueBench — 机器人操作中的视觉提示理解与执行基准">VisualCueBench — A Benchmark for Following Visual Cues in Robotic Manipulation</h1>
+        <dl class="facts">
+          <dt data-zh="任务家族">Task families</dt>
+          <dd id="families-home"></dd>
+          <dt data-zh="任务设计">Benchmark</dt>
+          <dd class="statement" data-zh="同一场景、同一句指令，只改变画面中的标记。机器人据此选择物体、确定放置位置或依次完成动作。">In the same scene, two identical instructions can call for different actions. Visual cues tell the robot which object to pick, where to place it, or in what order to act.</dd>
+          <dt data-zh="数据规模">Dataset</dt>
+          <dd class="metrics" id="metrics"></dd>
+          <dt data-zh="数据版本">Release</dt>
+          <dd class="release"><span data-zh="11 月 13 日 · 最新补齐审核版 v2">Nov 13 · Completed v2</span><span data-zh="2026 年 12 月 19 日快照">Dec 19, 2026 snapshot</span><button id="copy-home"></button></dd>
+        </dl>
+        <div class="entries" id="entries"></div>
+        <div id="data-error" hidden role="alert"></div>
+      </article>
+      <button id="motion"></button>
+    </section>
+
+    <section class="block" id="overview" aria-labelledby="overview-label">
+      <h2 class="kicker" id="overview-label" data-icon="overview">Overview</h2>
+      <div class="comparison" id="compare">
+        <div id="pair" class="pair"></div>
+        <div class="transport">
+          <button id="pair-toggle"></button>
+          <button id="pair-replay"></button>
+          <span id="time">0:00</span>
+          <input id="seek" type="range" min="0" max="1" value="0" step=".01" aria-label="Playback position">
+          <span id="duration"></span>
+          <select id="playback" aria-label="Playback speed"><option value="1">1×</option><option selected value="2">2×</option><option value="4">4×</option></select>
+        </div>
+      </div>
+      <div class="pair-notes">
+        <div class="pair-control" id="pair-control"></div>
+        <p id="pair-instruction" aria-live="polite"></p>
+      </div>
+      <div class="intro">
+        <h2 data-zh="同一场景，不同目标">Same scene, different goals</h2>
+        <p data-zh="对照两段录像中的颜色标记、轮廓或数字，观察机械臂如何改变动作。每对录像都来自同一场景，使用完全相同的指令，只有视觉提示指定的目标不同。">Compare the marks in each pair of videos, then watch how the robot moves. Both recordings share the same scene and instruction. A colored marker, an outline, or a number changes the intended action.</p>
+      </div>
+    </section>
+
+    <section class="block" id="dataset" aria-labelledby="gallery-title">
+      <div class="kicker" data-icon="data">Dataset</div>
+      <h2 class="section-title" id="gallery-title" data-zh="VisualCueBench 任务演示">VisualCueBench Tasks</h2>
+      <div class="switcher" id="split-tabs"></div>
+      <div class="tiles" id="tiles"></div>
+      <p class="caption" id="gallery-note"></p>
+      <a id="all-clips" class="text-link" href="./explore.html"></a>
+    </section>
+
+    <section class="block" id="families-info" aria-labelledby="families-title">
+      <div class="kicker" data-icon="lens">Benchmark</div>
+      <h2 class="section-title" id="families-title" data-zh="九个任务家族">Nine Task Families</h2>
+      <div id="family-cards"></div>
+    </section>
+
+    <section class="block" id="statistics" aria-labelledby="stats-title">
+      <div class="kicker" data-icon="chart">Statistics</div>
+      <h2 class="section-title" id="stats-title" data-zh="数据覆盖情况">Dataset Coverage</h2>
+      <div class="switcher" id="stat-tabs"></div>
+      <div class="table-shell">
+        <table id="totals"></table>
+      </div>
+      <p class="caption" data-zh="每条条件按可用机位分别计数。F05 与 F07 在这版快照中没有录像。F08 的 7 条录像仍待质量审查。F10 中有 10 对不同目标共用主视角录像。">Camera counts refer to conditions with a recording. F05 and F07 have no footage in this release. Seven F08 recordings await review. Ten pairs of F10 goals share main-camera footage.</p>
+      <button class="text-link" id="export-stats"></button>
+    </section>
+
+    <section class="resources block">
+      <div class="kicker" data-icon="book">Resources</div>
+      <h2 class="section-title" data-zh="浏览数据集">Explore the Dataset</h2>
+      <p class="caption" data-zh="本页仅使用 11 月 13 日最新补齐审核版。在视频库中可以切换审核清单、查看原始指令和机位，或按类别导出统计。评测录像展示的是专家验证过程。">This page uses the Nov 13 Completed v2 release. Explore a single release at a time, inspect both camera views, or export category counts. Evaluation clips show expert demonstrations.</p>
+      <div class="resource-links" id="resource-links"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#home"><img src="cue.svg?v=rv3" width="28" height="28" alt=""><span>VisualCueBench</span></a>
+    <span data-zh="机器人操作中的视觉提示理解与执行基准">Visual cue following in robotic manipulation</span>
+    <a href="#home" id="back"></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="modal-title">
+    <div class="modal-header"><h2 id="modal-title"></h2><button id="close"></button></div>
+    <div id="screen"></div>
+    <div class="modal-desc"><p id="modal-text"></p><p id="modal-meta"></p></div>
+    <div class="modal-actions"><button id="prior"></button><button id="after"></button><button id="copy-clip"></button><a class="text-link" id="record" href="./explore.html"></a></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>JavaScript is required for paired video playback and dataset navigation.</noscript>
 </body></html>

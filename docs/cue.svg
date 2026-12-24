@@ -1,3 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-<g stroke="#67dfc7" stroke-width="2.7" stroke-linecap="round"><path d="M3 11V5a2 2 0 0 1 2-2h6m10 0h6a2 2 0 0 1 2 2v6M3 21v6a2 2 0 0 0 2 2h6m10 0h6a2 2 0 0 0 2-2v-6"/></g>
-<path d="M9 12l7-4 7 4v8l-7 4-7-4Z" fill="#67dfc7"/><path d="m9 12 7 4 7-4M16 16v8" stroke="#0e141e" stroke-width="1.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="lens" x1="3" y1="5" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24b2ff"/><stop offset=".46" stop-color="#304deb"/><stop offset="1" stop-color="#882fe4"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#lens)" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 18V13a7 7 0 0 1 7-7h5m12 0h5a7 7 0 0 1 7 7v5m0 12v5a7 7 0 0 1-7 7h-5m-12 0h-5a7 7 0 0 1-7-7v-5"/>
+    <path d="M10 24q14-20 28 0-14 20-28 0Z" stroke-width="3.8"/>
+  </g>
+  <circle cx="24" cy="24" r="5.6" fill="url(#lens)"/>
+  <circle cx="25.8" cy="21.8" r="1.65" fill="white"/>
+</svg>
